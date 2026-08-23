@@ -15,4 +15,5 @@ class User(Base):
     password: Mapped[str] = mapped_column()
     role_id: Mapped[int] = mapped_column(ForeignKey("roles.id"), nullable=True)
     role: Mapped["Role | None"] = relationship(back_populates="user")
+    language: Mapped[str] = mapped_column(String(10), default="en", nullable=True)
     created_at: Mapped[datetime.datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

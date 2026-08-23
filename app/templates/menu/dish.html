@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        {% for dish_tr in dish.dishtranslation %}
+            <h2>{{ dish_tr.title }}</h2>
+            <h2>{{ dish_tr.description }}</h2>
+            <h2>{{ dish_tr.ingredients }}</h2>
+            <h2>{{ dish_tr.allergens }}</h2>
+        {% endfor %}
+        <h2>{{ dish.calories }}</h2>
+        <h2>{{ dish.weight }}</h2>
+        <h2>{{ dish.price }}</h2>
+    </div>
+</body>
+</html>

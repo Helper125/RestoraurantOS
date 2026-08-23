@@ -1,22 +1,15 @@
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from deep_translator import GoogleTranslator
 
-from app.models.user import User
-from app.models.role import Role
+text = input("Please wite text:  ")
+def translator(text: str):
+    translated_en = GoogleTranslator(source="auto", target="en").translate(text)
+    translated_de = GoogleTranslator(source="auto", target="de").translate(text)
 
-class UserDB:
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    # print(f"de: {translated_de}\nen: {translated_en}")
+    return {"en": translated_en, "de": translated_de}
 
-    async def db_register(self, username, email, phone, hash_password):
-        reg = User(username=username, email=email, phone=phone, password=hash_password)
-        self.db.add(reg)
-        await self.db.commit()
-        await self.db.refresh(reg)
-        return reg
+a = translator(text)
 
-
-def add_role(db: AsyncSession):
-    role = Role(title="User")
-    db.add(role)
-    db.commit()
+print(f"en: {a["en"]}, de: {a["de"]}")
+slug = a["en"].replace(" ", "-")
+print(f"slug: {slug}")

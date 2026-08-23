@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+    {% for category in categories %}
+        <div>
+            <a href="/menu/category/{{ category.slug }}">{{ category.title[user_language] }}</a>
+        </div>
+        {% for dish in category.dish %}
+            <div>
+                <img src="{{ dish.image }}" width="155" height="155">
+                {% for dish_tr in dish.dishtranslation %}
+                    <a href="/menu/dish/{{ dish.slug }}">{{ dish_tr.title }}</a>
+                {% endfor %}
+                <h3>Price: {{ dish.price }}</h3>
+                <h4>Is active: {{ dish.is_active }}</h4>
+                <h4>Created at: {{ dish.created_at }}</h4>
+            <a>-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_</a>
+            </div>
+        {% endfor %}
+    <a>-------------------------------------------------</a>
+    {% endfor %}
+    <style>
+        body{
+            background-color: black;
+        }
+        a, h2, h3, h4{
+            /* color: rgb(60, 133, 157); */
+            color: rgb(12, 181, 63);
+        }
+    </style>
+</body>
+</html>

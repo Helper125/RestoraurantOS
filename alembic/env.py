@@ -14,7 +14,6 @@ from app.models import *
 # Alembic Config object
 config = context.config
 
-
 # Передаємо URL бази даних
 config.set_main_option(
     "sqlalchemy.url",

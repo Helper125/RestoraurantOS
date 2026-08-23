@@ -7,7 +7,7 @@
 </head>
 <body>
 
-    <h1>Registration</h1>
+    <h1>Registration {{ reg }}</h1>
 
     {% if error %}
         <p>{{ error }}</p>
@@ -36,7 +36,7 @@
         </div>
 
         <div>
-            <label for="phone">Phone</label>
+            <label for="phone">Phone {{ tel }}</label>
             <input
                 type="tel"
                 id="phone"
@@ -46,13 +46,21 @@
         </div>
 
         <div>
-            <label for="password">Password</label>
+            <label for="password">Password {{ pasw }}</label>
             <input
                 type="password"
                 id="password"
                 name="password"
                 required
             >
+        </div>
+        <div>
+            <label for="language">language {{ lang }}</label>
+            <select name="language" id="language">
+                <option value="en">English</option>
+                <option value="uk">Українська</option>
+                <option value="de">Deutsche</option>
+            </select>
         </div>
 
         <button type="submit">Register</button>

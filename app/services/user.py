@@ -1,7 +1,7 @@
 from app.repositories.user import UserDB
 from app.core.security import hash_password, verify_password
 
-async def register(username, email, phone, password, session):
+async def register(username, email, phone, language, password, session):
     userdb = UserDB(session)
     search_user_username = await userdb.db_search_user_username(username)
     if search_user_username is not None:
@@ -14,7 +14,7 @@ async def register(username, email, phone, password, session):
 
     hashed_password = hash_password(password)
 
-    user_register = await userdb.db_register(username, email, phone, hashed_password)
+    user_register = await userdb.db_register(username, email, phone, language, hashed_password)
 
     return user_register
 
@@ -32,3 +32,8 @@ async def login(email, password, session):
         return "Password isn`t correct"
 
     return user_login
+
+
+async def edit(user_id: int, username: str | None, language: str | None, session):
+    edit_profil = await UserDB(session).db_edit_profil(user_id, username, language)
+    return edit_profil

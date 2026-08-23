@@ -8,8 +8,9 @@
 <body>
     <h1>{{ text }}</h1>
     {% if user %}
-        <h2>Hello, {{ user.username }}!</h2>
+        <h2>Hello, {{ user.username }}! Your language {{ user.language }}</h2>
         <a href="/user/logout">Logout</a>
+        <a href="/user/profil">Profil</a>
     {% else %}
         <h2>You aren`t login</h2>
         <a href="/user/register">Register</a>

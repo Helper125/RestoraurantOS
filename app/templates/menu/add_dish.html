@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dish</title>
+</head>
+<body>
+    <form action="/add_dish" method="post" enctype="multipart/form-data">
+        <div>
+            <label>Category</label>
+            {% if categories %}
+                    <select name="category_id" id="catefory_id">
+                        <option value="" selected>--------</option>
+                        {% for ct in categories %}
+                            <option value="{{ ct.id }}">{{ ct.title["uk"] }}</option>
+                        {% endfor %}
+                    </select>
+            {% else %}
+                    <a href="/add_caterogies">Спочатку треба зробить хоть одну категорію</a>
+            {% endif %}
+        </div>
+        <div>
+            <label>Title</label>
+            <input type="text" name="title" id="title">
+        </div>
+        <div>
+            <label>Description</label>
+            <!-- <input type="text" name="description" id="description"> -->
+            <textarea name="description" id="description"></textarea>
+        </div>
+        <div>
+            <label>Ingredients</label>
+            <!-- <input type="text" name="ingredients" id="ingredients"> -->
+             <textarea name="ingredients" id="ingredients"></textarea>
+        </div>
+        <div>
+            <label>Allergens</label>
+            <!-- <input type="text" name="allergens" id="allergens"> -->
+            <textarea name="allergens" id="allergens"></textarea>
+        </div>
+        <div>
+            <label>Calories</label>
+            <input type="number" name="calories" id="calories">
+        </div>
+        <div>
+            <label>Weight</label>
+            <input type="number" name="weight" id="weight">
+        </div>
+        <div>
+            <label>Price</label>
+            <input type="number" name="price" id="price">
+        </div>
+        <div>
+            <label>Image</label>
+            <input type="file" name="image_upload" id="image_upload">
+        </div>
+        <div>
+            <label>Is active</label>
+            <input type="checkbox" name="is_active" id="is_active">
+        </div>
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>

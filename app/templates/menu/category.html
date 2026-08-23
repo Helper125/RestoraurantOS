@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% for category in categories %}
+        <h2>{{ category.title[user_language] }}</h2>
+        {% for dish in category.dish %}
+            <div>
+                {% for dish_tr in dish.dishtranslation  %}
+                    <h3>{{ dish_tr.title }}</h3>
+                {% endfor %}
+                <h3>{{ dish.price }}</h3>
+                <a>-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_</a>
+            </div>
+        {% endfor %}
+    {% endfor %}
+    <style>
+        body{
+            background-color: black;
+        }
+        a, h2, h3, h4{
+            /* color: rgb(60, 133, 157); */
+            color: rgb(12, 181, 63);
+        }
+    </style>
+</body>
+</html>
